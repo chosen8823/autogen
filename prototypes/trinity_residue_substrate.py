@@ -120,12 +120,12 @@ class RecursiveSubstrate:
             candidate = self.phi(before[role], FACTORS[role],
                                  self.state.field[role], neighbor_mean,
                                  self.residue[role])
-            # Δ is the unresolved distance between proposed and realized state;
+            # Δ models unassimilated field demand plus any saturation loss;
             # this is a modeling choice, not a physical measurement.
             proposed = before[role] + FACTORS[role] * (
                 self.state.field[role] + neighbor_mean - before[role])
             proposed += 0.1 * self.residue[role]
-            delta = proposed - candidate
+            delta = 0.15 * (self.state.field[role] - candidate) + (proposed - candidate)
             next_values[role] = candidate
             next_residue[role] = self.retention * self.residue[role] + delta
             self.receipts.append(Receipt(self.generation, role, before[role],
