@@ -16,6 +16,8 @@
 #include <memory>
 #include <queue>
 #include <chrono>
+#include <cstdint>
+#include <cstddef>
 
 namespace sophiael {
 
@@ -88,7 +90,7 @@ private:
     };
 
     std::map<std::string, std::vector<Subscription>> m_subscriptions;
-    std::mutex m_mutex;
+    mutable std::mutex m_mutex;
 
     // Statistics
     size_t m_message_count;
