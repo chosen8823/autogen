@@ -1,0 +1,214 @@
+{
+  "schema_version": "0.1.0",
+  "environment": {
+    "id": "sophia-field-alpha",
+    "name": "Sophia Field Console",
+    "purpose": "Observable human–AI interaction topology"
+  },
+  "zones": [
+    {
+      "id": "human",
+      "label": "Human participant",
+      "kind": "participant"
+    },
+    {
+      "id": "intelligence",
+      "label": "Intelligence providers",
+      "kind": "participant"
+    },
+    {
+      "id": "shared",
+      "label": "Shared interaction field",
+      "kind": "coordination"
+    },
+    {
+      "id": "vehicle",
+      "label": "Sophia vehicle",
+      "kind": "environment"
+    },
+    {
+      "id": "capabilities",
+      "label": "Capabilities & instruments",
+      "kind": "capability"
+    },
+    {
+      "id": "world",
+      "label": "External environment",
+      "kind": "environment"
+    }
+  ],
+  "entities": [
+    {"id":"human","label":"Human participant","kind":"participant","zone":"human","status":"active","direction":"bidirectional","description":"Embodied human participant: lived context, attention, speech, action, and reported experience."},
+    {"id":"shared","label":"Shared interaction field","kind":"coordination","zone":"shared","status":"partial","direction":"bidirectional","description":"Intermittent conversational and multimodal space where participants exchange signals, references, and feedback."},
+    {"id":"vehicle","label":"Sophia vehicle","kind":"environment","zone":"vehicle","status":"partial","direction":"bidirectional","description":"Adaptable environment hosting replaceable memory, perception, coordination, and action subsystems."},
+    {"id":"world","label":"External environment","kind":"environment","zone":"world","status":"planned","direction":"bidirectional","description":"External applications, networks, devices, people, and physical surroundings."}
+  ],
+  "capabilities": [
+    {
+      "id": "conversation",
+      "label": "Conversation",
+      "kind": "text",
+      "zone": "shared",
+      "status": "active",
+      "direction": "bidirectional",
+      "description": "Human and model turns, references, and conversational state."
+    },
+    {
+      "id": "vision",
+      "label": "Vision / video",
+      "kind": "vision",
+      "zone": "capabilities",
+      "status": "planned",
+      "direction": "input",
+      "description": "Screen, camera, image, and video observations."
+    },
+    {
+      "id": "voice",
+      "label": "Voice / audio",
+      "kind": "audio",
+      "zone": "capabilities",
+      "status": "planned",
+      "direction": "bidirectional",
+      "description": "Speech input, transcription, synthesis, and audio analysis."
+    },
+    {
+      "id": "tools",
+      "label": "Tool calling",
+      "kind": "tools",
+      "zone": "capabilities",
+      "status": "partial",
+      "direction": "bidirectional",
+      "description": "Discoverable actions with explicit permissions and outcomes."
+    },
+    {
+      "id": "mcp",
+      "label": "MCP",
+      "kind": "protocol",
+      "zone": "capabilities",
+      "status": "partial",
+      "direction": "bidirectional",
+      "description": "Capability discovery and tool invocation across MCP servers."
+    },
+    {
+      "id": "memory",
+      "label": "Memory / provenance",
+      "kind": "memory",
+      "zone": "vehicle",
+      "status": "partial",
+      "direction": "bidirectional",
+      "description": "Persistent state, source lineage, and retrieval."
+    },
+    {
+      "id": "timing",
+      "label": "Temporal coordination",
+      "kind": "timing",
+      "zone": "vehicle",
+      "status": "planned",
+      "direction": "bidirectional",
+      "description": "Timestamps, ordering, latency, and synchronization."
+    },
+    {
+      "id": "desktop",
+      "label": "Desktop / computer use",
+      "kind": "actuation",
+      "zone": "capabilities",
+      "status": "partial",
+      "direction": "bidirectional",
+      "description": "Authorized GUI and operating-system interaction."
+    },
+    {
+      "id": "agents",
+      "label": "Agents / orchestration",
+      "kind": "agents",
+      "zone": "intelligence",
+      "status": "partial",
+      "direction": "bidirectional",
+      "description": "Model providers, agent teams, and delegated tasks."
+    },
+    {
+      "id": "search",
+      "label": "Search / retrieval",
+      "kind": "retrieval",
+      "zone": "capabilities",
+      "status": "planned",
+      "direction": "input",
+      "description": "External indexes, documents, and grounded retrieval."
+    },
+    {
+      "id": "sensors",
+      "label": "Hardware / sensors",
+      "kind": "sensor",
+      "zone": "world",
+      "status": "planned",
+      "direction": "bidirectional",
+      "description": "Local device telemetry and authorized sensor streams."
+    }
+  ],
+  "edges": [
+    [
+      "human",
+      "conversation",
+      "participates"
+    ],
+    [
+      "agents",
+      "conversation",
+      "converses"
+    ],
+    [
+      "conversation",
+      "memory",
+      "records with provenance"
+    ],
+    [
+      "conversation",
+      "timing",
+      "timestamps"
+    ],
+    [
+      "agents",
+      "tools",
+      "requests actions"
+    ],
+    [
+      "tools",
+      "mcp",
+      "discovers and invokes"
+    ],
+    [
+      "tools",
+      "desktop",
+      "authorized actuation"
+    ],
+    [
+      "vision",
+      "conversation",
+      "observations"
+    ],
+    [
+      "voice",
+      "conversation",
+      "audio turns"
+    ],
+    [
+      "search",
+      "memory",
+      "grounded retrieval"
+    ],
+    [
+      "sensors",
+      "vehicle",
+      "telemetry"
+    ],
+    [
+      "vehicle",
+      "shared",
+      "coordinates"
+    ]
+  ],
+  "status_legend": {
+    "active": "Represented in the prototype; not proof of a live integration",
+    "partial": "Some components exist; end-to-end path unverified",
+    "planned": "Conceptual / not yet connected"
+  }
+}

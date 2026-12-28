@@ -176,9 +176,8 @@ void ResonanceBus::dispatch_message(const ResonanceMessage& message) {
 // Global singleton
 ResonanceBus& get_global_resonance_bus() {
     static ResonanceBus instance;
-    if (!instance.m_initialized) {
-        instance.initialize();
-    }
+    // initialize() checks its state under the bus mutex.
+    instance.initialize();
     return instance;
 }
 
